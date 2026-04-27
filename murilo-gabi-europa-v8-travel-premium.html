@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Murilo & Gabi na Europa</title>
+  <style>
+    :root{
+      --bg:#f6f1e8; --paper:#fffaf1; --ink:#26211b; --muted:#74685b;
+      --line:#d7c7ad; --accent:#8a5f3d; --accent-2:#263238;
+      --shadow:0 18px 45px rgba(50,38,24,.12); --radius:22px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#fbf7ef 60%,var(--bg));color:var(--ink);line-height:1.45}
+    a{color:inherit}.wrap{width:min(1180px,92vw);margin:0 auto}
+    header.hero{padding:42px 0 26px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 15% 20%,rgba(138,95,61,.12),transparent 28%),radial-gradient(circle at 85% 0%,rgba(38,50,56,.08),transparent 24%)}
+    .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:800}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,8vw,82px);line-height:.95;margin:14px 0;letter-spacing:-.045em;max-width:900px}
+    .subtitle{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:760px;margin:0 0 26px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:12px 16px;background:rgba(255,250,241,.72);text-decoration:none;font-weight:800;box-shadow:0 8px 20px rgba(50,38,24,.06);cursor:pointer}
+    .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(246,241,232,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(215,199,173,.75)}
+    .nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;border:1px solid var(--line);padding:8px 12px;border-radius:999px;background:rgba(255,250,241,.65)}
+    section{padding:42px 0} h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4.8vw,48px);letter-spacing:-.035em;line-height:1.05;margin:0 0 12px}
+    h3{font-size:20px;margin:0 0 8px}.section-intro{color:var(--muted);max-width:760px;margin:0 0 22px}
+    .grid{display:grid;gap:16px}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:880px){.cols-2,.cols-3{grid-template-columns:1fr}section{padding:34px 0}}
+    .card{background:linear-gradient(180deg,rgba(255,250,241,.92),rgba(255,250,241,.78));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow:hidden}
+    .status-card .big{font-family:Georgia,serif;font-size:28px;margin-bottom:5px}.meta{color:var(--muted);font-size:13px;font-weight:800}.desc{color:var(--muted);font-size:14px;margin:8px 0 0}
+    .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 9px;background:rgba(246,241,232,.75);color:var(--muted);font-weight:800}.money{color:var(--accent);border-color:#c69f7a;background:#fff5e9}
+    .timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.timeline .item{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px;min-height:112px}.timeline .date{font-weight:900;color:var(--accent);font-size:13px}.timeline .txt{font-size:13px;color:var(--muted);margin-top:5px}
+    @media(max-width:1050px){.timeline{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.timeline{grid-template-columns:1fr}}
+    .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0 18px}.filters input,.filters select{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px;color:var(--ink);font-weight:700}
+    @media(max-width:900px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:560px){.filters{grid-template-columns:1fr}}
+    .image-card{padding:0}.thumb{height:185px;background:#ddd center/cover no-repeat;border-bottom:1px solid var(--line);position:relative}.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.28))}
+    .money-badge{position:absolute;right:12px;top:12px;z-index:2;background:rgba(255,250,241,.92);border:1px solid rgba(255,255,255,.65);padding:7px 10px;border-radius:999px;font-weight:900;color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .card-body{padding:16px}.small-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.small-actions a,.small-actions button{border:1px solid var(--line);background:rgba(255,250,241,.85);border-radius:999px;padding:8px 10px;text-decoration:none;font-size:12px;font-weight:900;cursor:pointer}.small-actions .save.saved{background:#e7efe4;border-color:#9daf96}
+    .legend{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}.legend span{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--muted)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}.tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}.day-plan{display:none}.day-plan.active{display:block}
+    .checklist label{display:flex;align-items:flex-start;gap:10px;margin:10px 0;color:var(--muted)}.checklist input{margin-top:4px}
+    textarea{width:100%;min-height:170px;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:14px;font:inherit;color:var(--ink)}
+    .notice{border-left:4px solid var(--accent);padding:14px 16px;background:#fff8ed;border-radius:14px;color:var(--muted)}.empty{display:none;color:var(--muted);border:1px dashed var(--line);border-radius:18px;padding:18px;background:rgba(255,250,241,.5)}
+    footer{padding:38px 0;border-top:1px solid var(--line);color:var(--muted)}
+  </style>
+
+<style id="v5-premium-upgrades">
+  .v5-stay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+  @media(max-width:760px){.v5-stay-grid{grid-template-columns:1fr}}
+  .stay-card{position:relative;background:linear-gradient(180deg,#fffaf1,#f7efe2);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+  .stay-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:900;margin-bottom:8px}
+  .stay-title{font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.05;margin:0 0 8px}
+  .stay-address{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .stay-open{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:9px 12px;text-decoration:none;font-weight:900;font-size:13px;background:rgba(255,255,255,.45)}
+  .accordion-section{padding:14px 0}
+  .accordion-shell{border:1px solid var(--line);border-radius:28px;background:rgba(255,250,241,.58);box-shadow:0 16px 38px rgba(50,38,24,.08);overflow:hidden}
+  .accordion-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;background:transparent;padding:18px 20px;cursor:pointer;color:var(--ink);text-align:left}
+  .accordion-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,4vw,40px);letter-spacing:-.035em;line-height:1.04}
+  .accordion-sub{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:900;margin-top:4px}
+  .accordion-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:22px;line-height:1;flex:0 0 auto;transition:.2s ease}
+  .accordion-shell.is-open .accordion-icon{transform:rotate(45deg)}
+  .accordion-content{padding:0 20px 22px;display:none}
+  .accordion-shell.is-open .accordion-content{display:block}
+  .accordion-content > h2{display:none}
+  .chipbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+  .chip{border:1px solid var(--line);background:rgba(255,250,241,.78);border-radius:999px;padding:9px 12px;font-size:13px;font-weight:900;color:var(--muted);cursor:pointer;user-select:none}
+  .chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .quick-builder{background:linear-gradient(180deg,#fffaf1,#f3e8d7);border:1px solid var(--line);border-radius:26px;padding:16px;margin:16px 0 18px;box-shadow:var(--shadow)}
+  .quick-builder-title{font-family:Georgia,"Times New Roman",serif;font-size:25px;margin:0 0 6px}
+  .quick-step{margin-top:14px}.quick-step-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:900;margin-bottom:8px}
+  .quick-result-note{font-size:13px;color:var(--muted);margin-top:10px}
+  .filters{display:none}
+  .v5-chip-filter{display:block}
+  .bottom-nav{display:none}
+  @media(max-width:760px){
+    header.hero{padding:30px 0 20px}
+    h1{font-size:48px}.subtitle{font-size:16px}.hero-actions{gap:8px}.btn{padding:10px 12px;font-size:13px}
+    .nav{display:none}section{padding:10px 0}.wrap{width:min(94vw,1180px)}
+    .accordion-shell{border-radius:22px}.accordion-head{padding:16px}.accordion-content{padding:0 14px 18px}
+    .grid{gap:12px}.image-card{display:grid;grid-template-columns:106px 1fr;min-height:126px;border-radius:20px}
+    .image-card .thumb{height:100%;min-height:126px;border-bottom:0;border-right:1px solid var(--line)}
+    .image-card .card-body{padding:12px}.image-card h3{font-size:16px;line-height:1.15;margin-bottom:5px}
+    .meta{font-size:11px}.desc{font-size:12px;margin-top:6px}.small-actions{margin-top:9px}
+    .money-badge{font-size:12px;padding:5px 8px;right:8px;top:8px}
+    .bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:10px;right:10px;bottom:10px;z-index:60;background:rgba(38,33,27,.92);backdrop-filter:blur(14px);border-radius:22px;padding:7px;box-shadow:0 18px 45px rgba(0,0,0,.25)}
+    .bottom-nav a{color:#fff;text-decoration:none;font-size:10px;text-align:center;font-weight:800;opacity:.9}
+    body{padding-bottom:74px}
+  }
+</style>
+
+
+<style id="v8-travel-app-premium-dark">
+  :root{
+    --bg:#0E0E0D;
+    --paper:#161513;
+    --paper-2:#201E1A;
+    --card:#1B1A17;
+    --ink:#F4EFE6;
+    --muted:#B5AA9C;
+    --line:rgba(232,223,210,.14);
+    --accent:#C8A66A;
+    --accent-2:#7D9A7A;
+    --green:#7D9A7A;
+    --gold:#C8A66A;
+    --beige:#E8DFD2;
+    --shadow:0 18px 48px rgba(0,0,0,.34);
+    --radius:24px;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:
+      radial-gradient(circle at 18% -4%, rgba(200,166,106,.16), transparent 34%),
+      radial-gradient(circle at 92% 6%, rgba(125,154,122,.12), transparent 30%),
+      linear-gradient(180deg,#0E0E0D 0%, #13120F 48%, #0E0E0D 100%);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  .wrap{width:min(1080px,92vw)}
+
+  header.hero{
+    border-bottom:1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)),
+      radial-gradient(circle at 22% 18%, rgba(200,166,106,.14), transparent 30%),
+      radial-gradient(circle at 82% 0%, rgba(125,154,122,.10), transparent 26%);
+    padding:34px 0 24px;
+  }
+
+  .eyebrow{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:.18em;
+    opacity:.96;
+  }
+
+  h1{
+    color:var(--ink);
+    font-size:clamp(44px,8vw,78px);
+    letter-spacing:-.055em;
+    text-shadow:0 18px 48px rgba(0,0,0,.32);
+  }
+
+  h2,.accordion-title{
+    color:var(--ink);
+  }
+
+  h3,.stay-title{
+    color:var(--ink);
+  }
+
+  .subtitle,
+  .section-intro,
+  .desc,
+  .meta,
+  .stay-address,
+  .timeline .txt,
+  .accordion-sub,
+  .quick-result-note,
+  .checklist label,
+  footer{
+    color:var(--muted);
+  }
+
+  .hero-actions{
+    gap:10px;
+  }
+
+  .btn{
+    background:rgba(232,223,210,.07);
+    border:1px solid rgba(232,223,210,.18);
+    color:var(--ink);
+    box-shadow:none;
+    backdrop-filter:blur(14px);
+  }
+
+  .btn.primary{
+    background:linear-gradient(135deg,var(--gold),#9E7C45);
+    color:#11100E;
+    border-color:rgba(255,255,255,.08);
+    box-shadow:0 16px 32px rgba(200,166,106,.18);
+  }
+
+  .nav{
+    background:rgba(14,14,13,.76);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(18px);
+  }
+
+  .nav a{
+    background:rgba(232,223,210,.06);
+    border-color:rgba(232,223,210,.12);
+    color:var(--beige);
+  }
+
+  .accordion-shell,
+  .card,
+  .stay-card,
+  .timeline .item,
+  .quick-builder,
+  .legend span,
+  textarea{
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)),
+      var(--card);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+
+  .accordion-shell{
+    border-radius:28px;
+    overflow:hidden;
+  }
+
+  .accordion-head{
+    background:
+      linear-gradient(90deg, rgba(200,166,106,.08), rgba(125,154,122,.045), transparent);
+    border-bottom:1px solid rgba(232,223,210,.08);
+  }
+
+  .accordion-icon{
+    background:rgba(232,223,210,.08);
+    border-color:rgba(232,223,210,.16);
+    color:var(--gold);
+  }
+
+  .stay-card{
+    position:relative;
+  }
+
+  .stay-card:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(135deg, rgba(200,166,106,.14), transparent 36%);
+  }
+
+  .stay-label,
+  .quick-step-label,
+  .timeline .date,
+  .money-badge,
+  .badge{
+    color:var(--gold);
+  }
+
+  .stay-open,
+  .small-actions a,
+  .small-actions button,
+  .tab,
+  .pill{
+    background:rgba(232,223,210,.065);
+    border:1px solid rgba(232,223,210,.14);
+    color:var(--ink);
+  }
+
+  .small-actions .save.saved{
+    background:rgba(125,154,122,.18);
+    border-color:rgba(125,154,122,.42);
+    color:#DDEBDC;
+  }
+
+  .chip{
+    background:rgba(232,223,210,.065);
+    border:1px solid rgba(232,223,210,.14);
+    color:var(--beige);
+    font-weight:760;
+  }
+
+  .chip.active,
+  .tab.active{
+    background:linear-gradient(135deg,var(--gold),#9E7C45);
+    color:#11100E;
+    border-color:rgba(255,255,255,.08);
+    box-shadow:0 10px 24px rgba(200,166,106,.14);
+  }
+
+  .pill.money,
+  .money{
+    color:var(--gold);
+    border-color:rgba(200,166,106,.32);
+    background:rgba(200,166,106,.10);
+  }
+
+  .money-badge{
+    background:rgba(15,15,14,.82);
+    border:1px solid rgba(200,166,106,.36);
+    color:var(--gold);
+    backdrop-filter:blur(12px);
+  }
+
+  .thumb{
+    border-color:var(--line);
+    filter:saturate(.92) contrast(1.04) brightness(.82);
+  }
+
+  .thumb:after{
+    background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.54));
+  }
+
+  .image-card{
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+
+  .image-card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(200,166,106,.30);
+    box-shadow:0 24px 58px rgba(0,0,0,.42);
+  }
+
+  .notice{
+    background:rgba(125,154,122,.11);
+    border-left-color:var(--green);
+    color:#D4D0C8;
+  }
+
+  .empty{
+    background:rgba(232,223,210,.04);
+    border-color:rgba(232,223,210,.12);
+    color:var(--muted);
+  }
+
+  input, select, textarea{
+    color:var(--ink)!important;
+    background:rgba(232,223,210,.07)!important;
+    border-color:rgba(232,223,210,.16)!important;
+  }
+
+  textarea::placeholder,
+  input::placeholder{
+    color:rgba(232,223,210,.42);
+  }
+
+  .bottom-nav{
+    background:rgba(14,14,13,.88)!important;
+    border:1px solid rgba(232,223,210,.14);
+    box-shadow:0 22px 54px rgba(0,0,0,.55);
+  }
+
+  .bottom-nav a{
+    color:var(--beige)!important;
+    opacity:.76;
+  }
+
+  .bottom-nav a:hover{
+    opacity:1;
+    color:var(--gold)!important;
+  }
+
+  footer{
+    border-color:var(--line);
+  }
+
+  @media(max-width:760px){
+    body{
+      background:
+        radial-gradient(circle at 20% -6%, rgba(200,166,106,.18), transparent 35%),
+        linear-gradient(180deg,#0E0E0D,#12110F);
+    }
+
+    header.hero{
+      padding:26px 0 18px;
+    }
+
+    h1{
+      font-size:43px;
+      line-height:.94;
+      margin-bottom:12px;
+    }
+
+    .subtitle{
+      font-size:15px;
+      line-height:1.42;
+    }
+
+    .hero-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+
+    .btn{
+      min-height:42px;
+      padding:10px 11px;
+      font-size:12px;
+    }
+
+    .btn.primary{
+      grid-column:1/-1;
+    }
+
+    .accordion-section{
+      padding:8px 0;
+    }
+
+    .accordion-shell{
+      border-radius:22px;
+    }
+
+    .accordion-title{
+      font-size:25px;
+    }
+
+    .accordion-sub{
+      font-size:10px;
+      letter-spacing:.11em;
+    }
+
+    .quick-builder{
+      border-radius:22px;
+      padding:14px;
+    }
+
+    .chipbar{
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      padding-bottom:4px;
+      scrollbar-width:none;
+    }
+
+    .chipbar::-webkit-scrollbar{
+      display:none;
+    }
+
+    .chip{
+      white-space:nowrap;
+      font-size:12px;
+      padding:8px 11px;
+    }
+
+    .image-card{
+      background:rgba(255,255,255,.035);
+      border-radius:18px;
+    }
+
+    .image-card .thumb{
+      border-right:1px solid var(--line);
+    }
+
+    .image-card h3{
+      font-size:15px;
+      color:var(--ink);
+    }
+
+    .desc{
+      color:#AFA69A;
+    }
+
+    .small-actions a,
+    .small-actions button{
+      padding:7px 9px;
+      font-size:11px;
+    }
+  }
+</style>
+
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="eyebrow">Lisboa · Porto · Paris · 16 maio — 13 junho</div><h1>Murilo & Gabi na Europa</h1><p class="subtitle">Um guia prático, flexível e elegante para viver Lisboa com calma, trabalhar quando necessário e reservar os melhores momentos para os dois.</p><div class="hero-actions"><a class="btn primary" href="#hoje">Ver o que fazer hoje</a><a class="btn" href="#gabi-solo">Gabi Solo</a><a class="btn" href="#passeios">Ideias de passeio</a><a class="btn" href="#restaurantes">Restaurantes</a><a class="btn" href="#passeios" id="ecoModeBtn">Modo econômico</a></div></div></header>
+<nav class="nav"><div class="wrap"><a href="#estadias">Estadias</a><a href="#status">Status</a><a href="#hoje">Hoje</a><a href="#fases">Fases</a><a href="#gabi-solo">Gabi Solo</a><a href="#pos-17">Depois das 17h</a><a href="#passeios">Passeios</a><a href="#restaurantes">Restaurantes</a><a href="#trabalho">Trabalho remoto</a><a href="#dias-especiais">Dias especiais</a><a href="#checklist">Checklist</a><a href="#diario">Diário</a></div></nav>
+
+<section id="estadias" class="v5-stays">
+  <div class="wrap">
+    <h2>Estadias e endereços</h2>
+    <p class="section-intro">Bases principais da viagem, com acesso rápido ao Google Maps.</p>
+    <div class="v5-stay-grid">
+      <div class="stay-card">
+        <div class="stay-label">Lisboa · confirmado</div>
+        <h3 class="stay-title">VIP Executive Zurique</h3>
+        <p class="stay-address">R. Ivone Silva 18, 1050-124 Lisboa, Portugal</p>
+        <a class="stay-open" target="_blank" href="https://www.google.com/maps/search/?api=1&query=VIP%20Executive%20Zurique%20R.%20Ivone%20Silva%2018%201050-124%20Lisboa%20Portugal">Abrir no Google Maps</a>
+      </div>
+      <div class="stay-card">
+        <div class="stay-label">Paris · em aberto</div>
+        <h3 class="stay-title">Hospedagem a definir</h3>
+        <p class="stay-address">Prioridade: região central, boa conexão de metrô e deslocamento simples para aeroporto/Disney.</p>
+        <a class="stay-open" target="_blank" href="https://www.google.com/maps/search/?api=1&query=central%20Paris%20metro%20hotel">Pesquisar áreas no Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status"><div class="wrap"><h2>Status da viagem</h2><p class="section-intro">A página foi pensada para uso real no celular: contexto rápido, filtros e decisões práticas. V8: design Travel App Premium em preto, bege, dourado e verde suave.</p><div class="grid cols-3"><div class="card status-card"><div class="big">Lisboa</div><div class="meta">16/05 a 08/06</div><p class="desc">Hotel VIP Executive Zurique · R. Ivone Silva 18, 1050-124 Lisboa.</p></div><div class="card status-card"><div class="big">Porto</div><div class="meta">07/06 a 08/06</div><p class="desc">1 noite · trem Lisboa → Porto · voo Porto → Paris.</p></div><div class="card status-card"><div class="big">Paris</div><div class="meta">08/06 a 13/06</div><p class="desc">Hospedagem a definir · foco em centro com acesso fácil ao metrô.</p></div></div><div class="timeline" style="margin-top:16px"><div class="item"><div class="date">16/mai</div><div class="txt">Chegada antes do meio-dia. Hotel garantido. Encontro com pessoas da LAIOB.</div></div><div class="item"><div class="date">17–29/mai</div><div class="txt">Murilo em curso/trabalho. Livre exatamente às 17h.</div></div><div class="item"><div class="date">18–29/mai</div><div class="txt">Gabi solo até 17h + pelo menos 4h/dia de trabalho remoto.</div></div><div class="item"><div class="date">30/mai</div><div class="txt">Sábado livre. Plano A: Sintra. Plano B: Lisboa indoor/chuva.</div></div><div class="item"><div class="date">31/mai–06/jun</div><div class="txt">Gabi em curso LAIOB e Murilo trabalhando. Ambos livres após 17h.</div></div><div class="item"><div class="date">07–13/jun</div><div class="txt">Porto 1 noite. Depois férias em Paris, Disney e Torre Eiffel.</div></div></div></div></section>
+
+<section id="hoje"><div class="wrap"><h2>Hoje — decisão rápida</h2><p class="section-intro">Use os filtros para encontrar ideias por contexto: sozinho(a), casal, tempo disponível, energia e orçamento.</p><div class="filters" data-filter-target="quickGrid"><select data-filter="city"><option value="">Cidade</option><option>Lisboa</option><option>Porto</option><option>Paris</option></select><select data-filter="context"><option value="">Contexto</option><option>Gabi Solo</option><option>Nós dois</option><option>Dia livre</option></select><select data-filter="duration"><option value="">Duração</option><option>até 2h</option><option>2–4h</option><option>dia inteiro</option></select><select data-filter="energy"><option value="">Energia</option><option>Leve</option><option>Médio</option><option>Intenso</option></select><select data-filter="price"><option value="">Preço</option><option>€</option><option>€€</option><option>€€€</option></select></div><div class="grid cols-3" id="quickGrid"></div><div class="empty" id="quickGridEmpty">Nenhuma sugestão encontrada com esses filtros.</div></div></section>
+
+<section id="fases"><div class="wrap"><h2>Roteiro por fases</h2><p class="section-intro">A lógica principal não é engessar dias, e sim separar o que funciona para cada contexto da viagem.</p><div class="grid cols-3"><div class="card"><h3>Fase 1 · 16–29/mai</h3><p class="desc">Murilo livre após 17h. Gabi com dias solo, passeios seguros e blocos de trabalho.</p><div class="pillrow"><span class="pill">Gabi Solo</span><span class="pill">Pós-17h</span><span class="pill">Lisboa</span></div></div><div class="card"><h3>Fase 2 · 30/mai</h3><p class="desc">Dia inteiro livre para os dois. Sintra é o plano principal; Lisboa cultural como plano B.</p><div class="pillrow"><span class="pill">Dia livre</span><span class="pill">Sintra</span><span class="pill">Plano B</span></div></div><div class="card"><h3>Fase 3 · 31/mai–06/jun</h3><p class="desc">Ambos livres só depois das 17h. Programas mais curtos, bons jantares e miradouros.</p><div class="pillrow"><span class="pill">Noites</span><span class="pill">Médio</span><span class="pill">€ / €€</span></div></div></div></div></section>
+
+<section id="gabi-solo"><div class="wrap"><h2>Gabi Solo — até 17h</h2><p class="section-intro">Opções movimentadas, conhecidas e com boa estrutura para combinar passeio + trabalho remoto.</p><div class="filters" data-filter-target="soloGrid"><select data-filter="region"><option value="">Região</option><option>Avenidas Novas</option><option>Chiado</option><option>Príncipe Real</option><option>Baixa</option><option>Belém</option><option>Parque das Nações</option></select><select data-filter="type"><option value="">Tipo</option><option>Café para trabalhar</option><option>Museu</option><option>Loja/design</option><option>Caminhada</option><option>Compras</option><option>Cultura</option></select><select data-filter="work"><option value="">Estrutura</option><option>Wi-Fi</option><option>Tomada</option><option>Calls</option><option>Movimentado</option><option>Metrô</option></select><select data-filter="price"><option value="">Preço</option><option>€</option><option>€€</option><option>€€€</option></select><input data-filter="search" placeholder="Buscar..." /></div><div class="grid cols-3" id="soloGrid"></div><div class="empty" id="soloGridEmpty">Nenhuma opção encontrada.</div></div></section>
+
+<section id="pos-17"><div class="wrap"><h2>Depois das 17h — nós dois</h2><p class="section-intro">Blocos de 2 a 4 horas para jantar, caminhar, ver um miradouro ou fazer algo cultural sem transformar a noite em maratona.</p><div class="filters" data-filter-target="afterGrid"><select data-filter="energy"><option value="">Energia</option><option>Leve</option><option>Médio</option><option>Intenso</option></select><select data-filter="type"><option value="">Tipo</option><option>Jantar</option><option>Miradouro</option><option>Rooftop</option><option>Caminhada</option><option>Cultura</option></select><select data-filter="price"><option value="">Preço</option><option>€</option><option>€€</option><option>€€€</option></select><select data-filter="region"><option value="">Região</option><option>Chiado</option><option>Alfama</option><option>Belém</option><option>Príncipe Real</option><option>Cais do Sodré</option></select><input data-filter="search" placeholder="Buscar..." /></div><div class="grid cols-3" id="afterGrid"></div><div class="empty" id="afterGridEmpty">Nenhuma opção encontrada.</div></div></section>
+
+<section id="passeios"><div class="wrap"><h2>Ideias de passeio</h2><p class="section-intro">Área visual com imagens, legenda de valores e filtros em tempo real por cidade, tipo, duração e momento do dia.</p><div class="legend"><span><strong>€</strong> Econômico / casual — até €25 por pessoa</span><span><strong>€€</strong> Médio / confortável — €25 a €60 por pessoa</span><span><strong>€€€</strong> Premium / especial — acima de €60 por pessoa</span></div><div class="filters" data-filter-target="ideasGrid"><select data-filter="city"><option value="">Cidade</option><option>Lisboa</option><option>Porto</option><option>Paris</option></select><select data-filter="type"><option value="">Tipo</option><option>Cultura</option><option>Ar livre</option><option>Gastronômico</option><option>Romântico</option><option>Compras</option><option>Arquitetura</option></select><select data-filter="price"><option value="">Preço</option><option>€</option><option>€€</option><option>€€€</option></select><select data-filter="duration"><option value="">Duração</option><option>até 2h</option><option>2–4h</option><option>dia inteiro</option></select><select data-filter="moment"><option value="">Momento</option><option>manhã</option><option>tarde</option><option>noite</option></select></div><div class="grid cols-3" id="ideasGrid"></div><div class="empty" id="ideasGridEmpty">Nenhum passeio encontrado.</div></div></section>
+
+<section id="restaurantes"><div class="wrap"><h2>Restaurantes</h2><p class="section-intro">Curadoria inicial com filtros por cidade, tipo, valor e região. Distribuição desejada: 50% €, 40% €€, 10% €€€.</p><div class="filters" data-filter-target="foodGrid"><select data-filter="city"><option value="">Cidade</option><option>Lisboa</option><option>Porto</option><option>Paris</option></select><select data-filter="type"><option value="">Tipo</option><option>Café</option><option>Casual</option><option>Tasca</option><option>Bistrô</option><option>Rooftop</option><option>Especial</option></select><select data-filter="price"><option value="">Preço</option><option>€</option><option>€€</option><option>€€€</option></select><select data-filter="region"><option value="">Região</option><option>Chiado</option><option>Baixa</option><option>Belém</option><option>Marais</option><option>Saint-Germain</option><option>Ribeira</option></select><input data-filter="search" placeholder="Buscar..." /></div><div class="grid cols-3" id="foodGrid"></div><div class="empty" id="foodGridEmpty">Nenhum restaurante encontrado.</div></div></section>
+
+<section id="trabalho"><div class="wrap"><h2>Trabalho remoto</h2><p class="section-intro">Locais úteis para encaixar 2h ou 4h de trabalho, com atenção a Wi‑Fi, tomada, movimento e possibilidade de calls.</p><div class="grid cols-3" id="workGrid"></div></div></section>
+
+<section id="dias-especiais"><div class="wrap"><h2>Dias especiais</h2><div class="tabs"><button class="tab active" data-tab="sintra">30/mai · Sintra</button><button class="tab" data-tab="porto">07–08/jun · Porto</button><button class="tab" data-tab="paris">08–13/jun · Paris</button></div><div class="day-plan active card" id="tab-sintra"><h3>Plano A — Sintra dia inteiro</h3><p class="desc">Saída cedo. Palácio/Quinta da Regaleira + centro histórico. Retorno para jantar leve em Lisboa.</p><div class="pillrow"><span class="pill">Dia inteiro</span><span class="pill money">€€</span><span class="pill">Ar livre</span></div><div class="notice" style="margin-top:14px"><strong>Plano B se chover ou bater cansaço:</strong> LX Factory + MAAT + Belém/Chiado. Menos deslocamento, mais controle do ritmo.</div></div><div class="day-plan card" id="tab-porto"><h3>Porto com 1 noite</h3><p class="desc"><strong>07/jun:</strong> trem cedo Lisboa → Porto, centro histórico, Ribeira e jantar com vista. <br><strong>08/jun:</strong> manhã leve e voo Porto → Paris.</p><div class="pillrow"><span class="pill">Trem</span><span class="pill">1 noite</span><span class="pill money">€€</span></div><div class="notice" style="margin-top:14px"><strong>Voo Porto → Paris:</strong> mirar chegada antes do meio-dia. Priorizar Charles de Gaulle (CDG) ou Orly (ORY). Evitar Beauvais se a diferença de preço não for grande.</div></div><div class="day-plan card" id="tab-paris"><h3>Paris — férias</h3><p class="desc">Mesclar clássico + gastronômico + romântico discreto. Disney 1 dia inteiro. Torre Eiffel com piquenique ou jantar próximo.</p><div class="pillrow"><span class="pill">Disney</span><span class="pill">Torre Eiffel</span><span class="pill money">1 jantar €€€</span></div></div></div></section>
+
+<section id="checklist"><div class="wrap"><h2>Checklist</h2><p class="section-intro">Itens salvos localmente no navegador deste aparelho.</p><div class="card checklist" id="checklistBox"><label><input type="checkbox"> Passagem Porto → Paris</label><label><input type="checkbox"> Hospedagem em Paris perto de metrô/centro</label><label><input type="checkbox"> Ingresso Disney Paris</label><label><input type="checkbox"> Reserva de jantar especial em Paris</label><label><input type="checkbox"> Reserva/ingressos para Sintra</label><label><input type="checkbox"> Seguro viagem</label><label><input type="checkbox"> Chip/eSIM internacional</label><label><input type="checkbox"> Cartão internacional habilitado</label><label><input type="checkbox"> Conferir deslocamento aeroporto/hotel em Paris</label></div></div></section>
+<section id="diario"><div class="wrap"><h2>Diário da viagem</h2><p class="section-intro">Notas salvas localmente no navegador.</p><textarea id="diary" placeholder="Hoje fomos...&#10;Lugar favorito do dia...&#10;Restaurante que vale repetir...&#10;Fotos que queremos salvar..."></textarea></div></section>
+
+<div class="bottom-nav">
+  <a href="#hoje">Hoje</a>
+  <a href="#gabi-solo">Gabi</a>
+  <a href="#pos-17">17h</a>
+  <a href="#passeios">Passeios</a>
+  <a href="#restaurantes">Comer</a>
+</div>
+
+<footer><div class="wrap">Murilo & Gabi na Europa · Guia privado de viagem</div></footer>
+
+<script>
+const img={lisbon:"https://images.unsplash.com/photo-1548707309-dcebeab9ea9b?auto=format&fit=crop&w=1200&q=70",sintra:"https://images.unsplash.com/photo-1580168913853-784e4c71487e?auto=format&fit=crop&w=1200&q=70",belem:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=70",porto:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=70",paris:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=70",cafe:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70",museum:"https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=1200&q=70",park:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=70",food:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=70",disney:"https://images.unsplash.com/photo-1597466765990-64ad1c35dafc?auto=format&fit=crop&w=1200&q=70"};
+const quick=[{title:"Miradouro + jantar no Chiado",city:"Lisboa",context:"Nós dois",duration:"2–4h",energy:"Médio",price:"€€",type:"Jantar",region:"Chiado",image:img.lisbon,desc:"Boa opção pós-17h: vista, caminhada curta e jantar sem deslocamento pesado."},{title:"Gulbenkian + café para trabalhar",city:"Lisboa",context:"Gabi Solo",duration:"2–4h",energy:"Leve",price:"€€",type:"Cultura",region:"Avenidas Novas",image:img.museum,desc:"Área segura, conhecida e perto do hotel. Boa para alternar passeio e trabalho."},{title:"Belém fim de tarde",city:"Lisboa",context:"Nós dois",duration:"2–4h",energy:"Médio",price:"€",type:"Ar livre",region:"Belém",image:img.belem,desc:"Caminhada, pastel de nata e Tejo. Funciona bem em dias de energia média."},{title:"Sintra dia inteiro",city:"Lisboa",context:"Dia livre",duration:"dia inteiro",energy:"Intenso",price:"€€",type:"Ar livre",region:"Sintra",image:img.sintra,desc:"Plano principal para sábado livre. Melhor com saída cedo e clima bom."},{title:"Ribeira + jantar com vista",city:"Porto",context:"Nós dois",duration:"2–4h",energy:"Médio",price:"€€",type:"Gastronômico",region:"Ribeira",image:img.porto,desc:"Melhor uso da noite no Porto: pouco deslocamento e alto retorno visual."},{title:"Piquenique na Torre Eiffel",city:"Paris",context:"Nós dois",duration:"2–4h",energy:"Leve",price:"€",type:"Romântico",region:"Torre Eiffel",image:img.paris,desc:"Romântico sem ficar brega. Excelente para uma noite leve em Paris."}];
+const solo=[{title:"Fundação Calouste Gulbenkian",region:"Avenidas Novas",type:"Museu",work:"Wi-Fi Tomada Movimentado Metrô",price:"€€",city:"Lisboa",duration:"2–4h",image:img.museum,desc:"Museu, jardim e estrutura próxima. Uma das opções mais seguras e práticas para Gabi solo."},{title:"El Corte Inglés + café para trabalhar",region:"Avenidas Novas",type:"Compras",work:"Wi-Fi Tomada Calls Movimentado Metrô",price:"€",city:"Lisboa",duration:"2–4h",image:img.cafe,desc:"Movimentado, confortável e previsível. Bom para dias em que trabalho pesa mais que turismo."},{title:"Chiado + Bertrand + café",region:"Chiado",type:"Cultura",work:"Wi-Fi Movimentado Metrô",price:"€",city:"Lisboa",duration:"2–4h",image:img.lisbon,desc:"Clássico, central e com fluxo constante. Bom para passeio leve e pausa de trabalho."},{title:"Príncipe Real + lojas de design",region:"Príncipe Real",type:"Loja/design",work:"Wi-Fi Movimentado",price:"€€",city:"Lisboa",duration:"2–4h",image:img.park,desc:"Bom para referências visuais, interiores, cafés e caminhada sem rota complexa."},{title:"MAAT + Belém",region:"Belém",type:"Museu",work:"Wi-Fi Movimentado",price:"€€",city:"Lisboa",duration:"2–4h",image:img.belem,desc:"Programa mais aberto, bonito e conhecido. Melhor em dias de clima bom."},{title:"Parque das Nações",region:"Parque das Nações",type:"Caminhada",work:"Wi-Fi Movimentado Metrô",price:"€",city:"Lisboa",duration:"2–4h",image:img.park,desc:"Região ampla, moderna e movimentada. Boa para caminhada e café sem sensação de isolamento."}];
+const after=[{title:"Alfama + jantar português",region:"Alfama",type:"Jantar",energy:"Médio",price:"€€",city:"Lisboa",duration:"2–4h",image:img.food,desc:"Noite com cara de Lisboa. Melhor evitar se estiverem muito cansados por causa das ladeiras."},{title:"Cais do Sodré + Time Out Market",region:"Cais do Sodré",type:"Jantar",energy:"Leve",price:"€€",city:"Lisboa",duration:"até 2h",image:img.food,desc:"Decisão fácil, muitas opções e pouco risco. Bom para dia cansativo."},{title:"Príncipe Real + rooftop",region:"Príncipe Real",type:"Rooftop",energy:"Médio",price:"€€€",city:"Lisboa",duration:"2–4h",image:img.lisbon,desc:"Uma das noites especiais de Lisboa. Usar em dia de clima bom."},{title:"Belém + Pastéis + Tejo",region:"Belém",type:"Caminhada",energy:"Leve",price:"€",city:"Lisboa",duration:"2–4h",image:img.belem,desc:"Ótimo para fim de tarde sem pressão, com custo baixo e bom visual."},{title:"Miradouro da Graça + drink",region:"Alfama",type:"Miradouro",energy:"Médio",price:"€",city:"Lisboa",duration:"até 2h",image:img.lisbon,desc:"Curto, bonito e eficiente. Bom para encaixar antes do jantar."},{title:"Cultura leve no Chiado",region:"Chiado",type:"Cultura",energy:"Leve",price:"€",city:"Lisboa",duration:"2–4h",image:img.museum,desc:"Livrarias, cafés e caminhada central. Baixo risco para pós-curso."}];
+const ideas=[...quick,{title:"Disneyland Paris",city:"Paris",type:"Romântico",duration:"dia inteiro",moment:"manhã",price:"€€€",energy:"Intenso",context:"Dia livre",image:img.disney,desc:"Dia inteiro. Comprar ingresso antes e evitar encaixar outra programação pesada."},{title:"Marais gastronômico",city:"Paris",type:"Gastronômico",duration:"2–4h",moment:"tarde",price:"€€",image:img.paris,desc:"Bairro ótimo para caminhar, comer bem e alternar lojas, cafés e arquitetura."},{title:"Saint-Germain + café",city:"Paris",type:"Cultura",duration:"2–4h",moment:"tarde",price:"€€",image:img.cafe,desc:"Paris clássica sem depender apenas de monumento. Bom para dia elegante e leve."},{title:"Centro histórico do Porto",city:"Porto",type:"Arquitetura",duration:"2–4h",moment:"tarde",price:"€",image:img.porto,desc:"Roteiro eficiente para a primeira tarde: estação, centro, mirantes e Ribeira."},{title:"Belém cultural",city:"Lisboa",type:"Cultura",duration:"2–4h",moment:"tarde",price:"€",image:img.belem,desc:"Mosteiro, MAAT, Tejo e Pastéis. Funciona como passeio solo ou casal."},{title:"LX Factory",city:"Lisboa",type:"Compras",duration:"2–4h",moment:"tarde",price:"€",image:img.cafe,desc:"Plano B excelente para chuva/cansaço: lojas, cafés e visual urbano."}];
+const food=[{title:"Manteigaria",city:"Lisboa",type:"Café",price:"€",region:"Chiado",image:img.food,desc:"Pastel de nata rápido, bom e obrigatório. Baixo custo, alto retorno."},{title:"O Trevo",city:"Lisboa",type:"Tasca",price:"€",region:"Chiado",image:img.food,desc:"Casual, local e direto. Bom para almoço simples."},{title:"Time Out Market",city:"Lisboa",type:"Casual",price:"€€",region:"Cais do Sodré",image:img.food,desc:"Várias opções no mesmo lugar. Ideal para decisão rápida."},{title:"Taberna da Rua das Flores",city:"Lisboa",type:"Tasca",price:"€€",region:"Chiado",image:img.food,desc:"Concorrida, boa e com cara de Lisboa contemporânea."},{title:"Seen Lisboa",city:"Lisboa",type:"Rooftop",price:"€€€",region:"Avenida",image:img.food,desc:"Boa candidata para uma das noites especiais em Lisboa."},{title:"Café Majestic",city:"Porto",type:"Café",price:"€€",region:"Baixa",image:img.cafe,desc:"Clássico turístico, mas visualmente forte. Melhor para pausa do que refeição principal."},{title:"L’As du Fallafel",city:"Paris",type:"Casual",price:"€",region:"Marais",image:img.food,desc:"Clássico rápido no Marais. Bom para controlar orçamento em Paris."},{title:"Boulangerie Utopie",city:"Paris",type:"Café",price:"€",region:"Marais",image:img.cafe,desc:"Boa para café/lanche de alta qualidade sem virar refeição cara."},{title:"Le Comptoir du Relais",city:"Paris",type:"Bistrô",price:"€€",region:"Saint-Germain",image:img.food,desc:"Bistrô parisiense com boa densidade de experiência."},{title:"Girafe",city:"Paris",type:"Especial",price:"€€€",region:"Torre Eiffel",image:img.food,desc:"Candidato ao jantar especial de Paris. Reservar com antecedência."}];
+const work=[{title:"Hotel VIP Executive Zurique",city:"Lisboa",region:"Avenidas Novas",type:"Hotel-friendly",price:"€",image:img.cafe,desc:"Base mais segura para calls e blocos longos. Bom para iniciar ou fechar o dia."},{title:"El Corte Inglés",city:"Lisboa",region:"Avenidas Novas",type:"Café",price:"€",image:img.cafe,desc:"Movimentado, previsível, perto do hotel e do metrô. Bom para 2h–4h."},{title:"Gulbenkian / arredores",city:"Lisboa",region:"Avenidas Novas",type:"Café",price:"€€",image:img.museum,desc:"Combina cultura, pausa e trabalho. Evitar calls longas se o café estiver cheio."},{title:"Coworking central",city:"Lisboa",region:"Chiado",type:"Coworking",price:"€€",image:img.cafe,desc:"Melhor alternativa para calls e internet estável quando o dia exigir foco real."},{title:"Cafés em Príncipe Real",city:"Lisboa",region:"Príncipe Real",type:"Café",price:"€€",image:img.cafe,desc:"Bom para trabalho leve, referências visuais e caminhada curta depois."},{title:"Biblioteca / espaço público",city:"Lisboa",region:"Baixa",type:"Biblioteca",price:"€",image:img.museum,desc:"Boa para silêncio; menos indicada para calls."}];
+function mapsLink(title,city){return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(title+" "+(city||""))}`}
+function cardHTML(item){const tags=[item.city,item.region,item.type,item.duration,item.energy,item.moment].filter(Boolean);return `<article class="card image-card" data-search="${(item.title+" "+item.desc+" "+tags.join(" ")).toLowerCase()}" ${Object.entries(item).map(([k,v])=>`data-${k}="${String(v).replace(/"/g,"&quot;")}"`).join(" ")}><div class="thumb" style="background-image:url('${item.image||img.lisbon}')"><div class="money-badge">${item.price||""}</div></div><div class="card-body"><h3>${item.title}</h3><div class="meta">${tags.join(" · ")} ${item.price?" · "+item.price:""}</div><p class="desc">${item.desc||""}</p><div class="small-actions"><a target="_blank" href="${mapsLink(item.title,item.city)}">Maps</a><button class="save" data-save="${item.title}">Salvar</button></div></div></article>`}
+function render(id,data){document.getElementById(id).innerHTML=data.map(cardHTML).join("")}
+
+// Sugestões baixo custo adicionadas na V4
+quick.push(
+  {title:"Miradouro da Senhora do Monte",city:"Lisboa",context:"Nós dois",duration:"até 2h",energy:"Leve",price:"€",type:"Miradouro",region:"Graça",image:img.lisbon,desc:"Vista forte, custo zero e ótimo encaixe pós-17h. Ideal para fim de tarde."},
+  {title:"Caminhada no Cais do Sodré + Tejo",city:"Lisboa",context:"Nós dois",duration:"até 2h",energy:"Leve",price:"€",type:"Caminhada",region:"Cais do Sodré",image:img.belem,desc:"Baixo custo, região movimentada e boa para jantar simples depois."},
+  {title:"Rua Augusta + café simples",city:"Lisboa",context:"Gabi Solo",duration:"2–4h",energy:"Leve",price:"€",type:"Cultura",region:"Baixa",image:img.lisbon,desc:"Movimentado, central e fácil para combinar caminhada curta com pausa para trabalho."},
+  {title:"Ponte Dom Luís + Ribeira",city:"Porto",context:"Dia livre",duration:"2–4h",energy:"Médio",price:"€",type:"Ar livre",region:"Ribeira",image:img.porto,desc:"Melhor custo-benefício visual no Porto. Caminhada, fotos e rio."},
+  {title:"Sena + piquenique simples",city:"Paris",context:"Nós dois",duration:"2–4h",energy:"Leve",price:"€",type:"Romântico",region:"Sena",image:img.paris,desc:"Paris com custo controlado: comprar itens em mercado/padaria e caminhar sem pressa."},
+  {title:"Montmartre a pé",city:"Paris",context:"Nós dois",duration:"2–4h",energy:"Médio",price:"€",type:"Caminhada",region:"Montmartre",image:img.paris,desc:"Clássico, bonito e majoritariamente gratuito. Bom para meio período."}
+);
+
+solo.push(
+  {title:"Gulbenkian — jardim gratuito",region:"Avenidas Novas",type:"Caminhada",work:"Wi-Fi Movimentado Metrô",price:"€",city:"Lisboa",duration:"até 2h",image:img.park,desc:"Opção segura e perto do hotel para respirar, caminhar e depois trabalhar em café próximo."},
+  {title:"Bertrand + café no Chiado",region:"Chiado",type:"Cultura",work:"Wi-Fi Movimentado Metrô",price:"€",city:"Lisboa",duration:"2–4h",image:img.cafe,desc:"Movimentado, cultural e fácil de ajustar conforme energia do dia."},
+  {title:"Rua Augusta + Praça do Comércio",region:"Baixa",type:"Caminhada",work:"Wi-Fi Movimentado Metrô",price:"€",city:"Lisboa",duration:"2–4h",image:img.lisbon,desc:"Área turística e movimentada. Boa para Gabi solo quando a prioridade for segurança e previsibilidade."},
+  {title:"Parque Eduardo VII",region:"Avenidas Novas",type:"Caminhada",work:"Movimentado Metrô",price:"€",city:"Lisboa",duration:"até 2h",image:img.park,desc:"Perto da região do hotel. Melhor em horário claro e com clima bom."},
+  {title:"Centro Vasco da Gama + orla",region:"Parque das Nações",type:"Compras",work:"Wi-Fi Tomada Calls Movimentado Metrô",price:"€",city:"Lisboa",duration:"2–4h",image:img.park,desc:"Muito funcional: shopping, café, banheiro, metrô e passeio aberto na mesma região."}
+);
+
+after.push(
+  {title:"Miradouro da Senhora do Monte + drink simples",region:"Graça",type:"Miradouro",energy:"Médio",price:"€",city:"Lisboa",duration:"até 2h",image:img.lisbon,desc:"Vista excelente sem gasto relevante. Recomendado para um fim de tarde limpo."},
+  {title:"Passeio no Tejo em Belém",region:"Belém",type:"Caminhada",energy:"Leve",price:"€",city:"Lisboa",duration:"até 2h",image:img.belem,desc:"Custo baixo, visual forte e ótimo para pós-17h sem exigir muita energia."},
+  {title:"Baixa + jantar casual",region:"Baixa",type:"Jantar",energy:"Leve",price:"€",city:"Lisboa",duration:"2–4h",image:img.food,desc:"Quando a meta for praticidade: caminhada central e comida simples."},
+  {title:"LX Factory sem compromisso",region:"Belém",type:"Cultura",energy:"Leve",price:"€",city:"Lisboa",duration:"2–4h",image:img.cafe,desc:"Boa opção para chuva, lojas e cafés sem roteiro rígido."}
+);
+
+ideas.push(
+  {title:"Elétrico 28",city:"Lisboa",type:"Cultura",duration:"até 2h",moment:"manhã",price:"€",image:img.lisbon,desc:"Experiência clássica e barata. Melhor fora de horários cheios."},
+  {title:"Alfama a pé",city:"Lisboa",type:"Ar livre",duration:"2–4h",moment:"tarde",price:"€",image:img.lisbon,desc:"Ruelas, miradouros e Lisboa antiga. Fazer com calçado confortável."},
+  {title:"Bairro Alto durante o dia",city:"Lisboa",type:"Cultura",duration:"até 2h",moment:"tarde",price:"€",image:img.lisbon,desc:"Caminhada curta, visual urbano e fácil conexão com Chiado."},
+  {title:"Jardim da Estrela",city:"Lisboa",type:"Ar livre",duration:"até 2h",moment:"tarde",price:"€",image:img.park,desc:"Baixo custo, tranquilo e bom para pausa sem deslocamento complexo."},
+  {title:"Livraria Lello por fora + centro",city:"Porto",type:"Arquitetura",duration:"2–4h",moment:"tarde",price:"€",image:img.porto,desc:"Centro histórico com ótimo retorno visual mesmo sem ingressos caros."},
+  {title:"Jardim do Morro",city:"Porto",type:"Ar livre",duration:"até 2h",moment:"noite",price:"€",image:img.porto,desc:"Pôr do sol forte e gratuito, combinado com Ponte Dom Luís."},
+  {title:"Caminhada às margens do Sena",city:"Paris",type:"Romântico",duration:"2–4h",moment:"tarde",price:"€",image:img.paris,desc:"Paris com custo zero e alto valor emocional. Melhor perto do fim de tarde."},
+  {title:"Jardim de Luxemburgo",city:"Paris",type:"Ar livre",duration:"até 2h",moment:"manhã",price:"€",image:img.park,desc:"Elegante, clássico e gratuito. Bom para manhã leve."},
+  {title:"Montmartre + Sacré-Cœur",city:"Paris",type:"Cultura",duration:"2–4h",moment:"tarde",price:"€",image:img.paris,desc:"Visual icônico, passeio a pé e custo controlado."},
+  {title:"Canal Saint-Martin",city:"Paris",type:"Ar livre",duration:"2–4h",moment:"tarde",price:"€",image:img.paris,desc:"Menos óbvio, mais local, bom para caminhar e comer algo simples."}
+);
+
+food.push(
+  {title:"As Bifanas do Afonso",city:"Lisboa",type:"Casual",price:"€",region:"Baixa",image:img.food,desc:"Baixo custo e muito eficiente para almoço ou lanche reforçado."},
+  {title:"A Padaria Portuguesa",city:"Lisboa",type:"Café",price:"€",region:"Avenidas Novas",image:img.cafe,desc:"Opção prática para café, lanche ou trabalho leve sem gastar muito."},
+  {title:"Pastéis de Belém",city:"Lisboa",type:"Café",price:"€",region:"Belém",image:img.food,desc:"Clássico turístico, barato e útil para encaixar no passeio de Belém."},
+  {title:"Casa Guedes",city:"Porto",type:"Casual",price:"€",region:"Baixa",image:img.food,desc:"Boa opção casual no Porto, com forte custo-benefício."},
+  {title:"Gazela Cachorrinhos",city:"Porto",type:"Casual",price:"€",region:"Baixa",image:img.food,desc:"Lanche típico, barato e rápido. Bom para não perder tempo."},
+  {title:"Padaria local em Paris",city:"Paris",type:"Café",price:"€",region:"Centro",image:img.cafe,desc:"Melhor estratégia econômica em Paris: café/lanche de padaria em vez de restaurante aleatório."},
+  {title:"Crepe de rua",city:"Paris",type:"Casual",price:"€",region:"Centro",image:img.food,desc:"Solução rápida para controlar orçamento entre passeios."},
+  {title:"Mercado + piquenique",city:"Paris",type:"Casual",price:"€",region:"Torre Eiffel",image:img.food,desc:"Comprar itens em mercado/padaria e transformar em experiência perto da Torre ou no Sena."}
+);
+
+work.push(
+  {title:"A Padaria Portuguesa — bloco curto",city:"Lisboa",region:"Avenidas Novas",type:"Café",price:"€",image:img.cafe,desc:"Baixo custo para 1h–2h de trabalho leve. Melhor para tarefas sem calls."},
+  {title:"Centro Vasco da Gama — cafés",city:"Lisboa",region:"Parque das Nações",type:"Café",price:"€",image:img.cafe,desc:"Seguro, previsível, com estrutura e movimento. Bom para trabalho e passeio no mesmo bloco."},
+  {title:"Hotel lobby / quarto",city:"Lisboa",region:"Avenidas Novas",type:"Hotel-friendly",price:"€",image:img.cafe,desc:"Custo zero adicional. Melhor opção para calls, foco e internet confiável."},
+  {title:"Café de bairro em Chiado/Baixa",city:"Lisboa",region:"Chiado",type:"Café",price:"€",image:img.cafe,desc:"Para bloco curto entre passeios. Confirmar tomada antes de sentar."}
+);
+
+render("quickGrid",quick); render("soloGrid",solo); render("afterGrid",after); render("ideasGrid",ideas); render("foodGrid",food); render("workGrid",work);
+document.querySelectorAll(".filters").forEach(box=>{const target=box.dataset.filterTarget,grid=document.getElementById(target),empty=document.getElementById(target+"Empty"),controls=box.querySelectorAll("[data-filter]");const apply=()=>{let visible=0;grid.querySelectorAll(".card").forEach(card=>{let ok=true;controls.forEach(c=>{const key=c.dataset.filter,val=(c.value||"").toLowerCase().trim();if(!val)return;if(key==="search"){if(!card.dataset.search.includes(val))ok=false}else{const data=(card.dataset[key]||"").toLowerCase();if(!data.includes(val))ok=false}});card.style.display=ok?"":"none";if(ok)visible++});if(empty)empty.style.display=visible?"none":"block"};controls.forEach(c=>{c.addEventListener("input",apply);c.addEventListener("change",apply)})});
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".day-plan").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById("tab-"+btn.dataset.tab).classList.add("active")}));
+const saved=new Set(JSON.parse(localStorage.getItem("savedIdeas")||"[]"));function syncSaved(){document.querySelectorAll(".save").forEach(b=>{if(saved.has(b.dataset.save)){b.classList.add("saved");b.textContent="Salvo"}})}document.addEventListener("click",e=>{if(e.target.classList.contains("save")){const key=e.target.dataset.save;if(saved.has(key))saved.delete(key);else saved.add(key);localStorage.setItem("savedIdeas",JSON.stringify([...saved]));e.target.classList.toggle("saved");e.target.textContent=saved.has(key)?"Salvo":"Salvar"}});syncSaved();
+const checks=document.querySelectorAll("#checklistBox input"),checkState=JSON.parse(localStorage.getItem("tripChecklist")||"[]");checks.forEach((c,i)=>{c.checked=!!checkState[i];c.addEventListener("change",()=>localStorage.setItem("tripChecklist",JSON.stringify([...checks].map(x=>x.checked))))});
+const diary=document.getElementById("diary");diary.value=localStorage.getItem("tripDiary")||"";diary.addEventListener("input",()=>localStorage.setItem("tripDiary",diary.value));
+
+document.getElementById("ecoModeBtn")?.addEventListener("click",()=>{
+  setTimeout(()=>{
+    document.querySelectorAll('select[data-filter="price"]').forEach(sel=>{
+      const section = sel.closest("section");
+      if(section && ["hoje","gabi-solo","pos-17","passeios","restaurantes"].includes(section.id)){
+        sel.value="€";
+        sel.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+    });
+  },80);
+});
+
+
+(function(){
+  const openByDefault = new Set(["estadias","hoje"]);
+  const labels = {estadias:"Bases da viagem",status:"Resumo operacional",hoje:"Decisão rápida",fases:"Contexto do roteiro","gabi-solo":"Passeios seguros + trabalho","pos-17":"Programas para os dois",passeios:"Banco visual de ideias",restaurantes:"Filtro gastronômico",trabalho:"Blocos de foco","dias-especiais":"Sintra, Porto e Paris",checklist:"Pendências práticas",diario:"Notas da viagem"};
+
+  function makeAccordions(){
+    document.querySelectorAll("body > section").forEach(section=>{
+      if(section.dataset.v5Accordion) return;
+      const wrap = section.querySelector(":scope > .wrap");
+      if(!wrap) return;
+      const h2 = wrap.querySelector(":scope > h2");
+      if(!h2) return;
+      const shell = document.createElement("div");
+      shell.className = "accordion-shell" + (openByDefault.has(section.id) ? " is-open" : "");
+      const head = document.createElement("button");
+      head.className = "accordion-head";
+      head.type = "button";
+      head.innerHTML = `<span><span class="accordion-title">${h2.textContent}</span><span class="accordion-sub">${labels[section.id] || "Abrir seção"}</span></span><span class="accordion-icon">+</span>`;
+      const content = document.createElement("div");
+      content.className = "accordion-content";
+      while(wrap.firstChild) content.appendChild(wrap.firstChild);
+      shell.appendChild(head);
+      shell.appendChild(content);
+      wrap.appendChild(shell);
+      section.classList.add("accordion-section");
+      section.dataset.v5Accordion = "true";
+      head.addEventListener("click",()=>shell.classList.toggle("is-open"));
+    });
+  }
+
+  function triggerFilter(select){ select.dispatchEvent(new Event("change",{bubbles:true})); }
+
+  function buildChips(){
+    document.querySelectorAll(".filters").forEach(box=>{
+      if(box.dataset.chipsBuilt) return;
+      const chipWrap = document.createElement("div");
+      chipWrap.className = "v5-chip-filter";
+      box.querySelectorAll("select[data-filter]").forEach(sel=>{
+        const group = document.createElement("div");
+        group.className = "quick-step";
+        const label = document.createElement("div");
+        label.className = "quick-step-label";
+        label.textContent = sel.options[0]?.textContent || sel.dataset.filter;
+        const bar = document.createElement("div");
+        bar.className = "chipbar";
+        const all = document.createElement("button");
+        all.className = "chip active"; all.type = "button"; all.textContent = "Todos";
+        all.addEventListener("click",()=>{
+          sel.value = "";
+          bar.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+          all.classList.add("active");
+          triggerFilter(sel);
+        });
+        bar.appendChild(all);
+        Array.from(sel.options).slice(1).forEach(opt=>{
+          const b = document.createElement("button");
+          b.className = "chip"; b.type = "button"; b.textContent = opt.textContent;
+          b.addEventListener("click",()=>{
+            sel.value = opt.value || opt.textContent;
+            bar.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+            b.classList.add("active");
+            triggerFilter(sel);
+          });
+          bar.appendChild(b);
+        });
+        group.appendChild(label); group.appendChild(bar); chipWrap.appendChild(group);
+      });
+      const search = box.querySelector('input[data-filter="search"]');
+      if(search){
+        const group = document.createElement("div"); group.className = "quick-step";
+        const label = document.createElement("div"); label.className = "quick-step-label"; label.textContent = "Busca livre";
+        group.appendChild(label); group.appendChild(search); chipWrap.appendChild(group);
+      }
+      box.parentNode.insertBefore(chipWrap, box);
+      box.dataset.chipsBuilt = "true";
+    });
+  }
+
+  function buildQuickBuilder(){
+    const hoje = document.querySelector("#hoje .accordion-content") || document.querySelector("#hoje .wrap");
+    if(!hoje || document.getElementById("quickBuilder")) return;
+    const builder = document.createElement("div");
+    builder.id = "quickBuilder";
+    builder.className = "quick-builder";
+    builder.innerHTML = `
+      <h3 class="quick-builder-title">O que queremos fazer agora?</h3>
+      <p class="desc">Selecione o contexto. Os resultados abaixo mudam em tempo real.</p>
+      <div class="quick-step"><div class="quick-step-label">Estamos</div><div class="chipbar" data-q="context"><button class="chip" data-v="Gabi Solo">Gabi solo</button><button class="chip" data-v="Nós dois">Nós dois</button><button class="chip" data-v="Dia livre">Dia livre</button></div></div>
+      <div class="quick-step"><div class="quick-step-label">Temos</div><div class="chipbar" data-q="duration"><button class="chip" data-v="até 2h">até 2h</button><button class="chip" data-v="2–4h">2–4h</button><button class="chip" data-v="dia inteiro">dia inteiro</button></div></div>
+      <div class="quick-step"><div class="quick-step-label">Queremos</div><div class="chipbar" data-q="price"><button class="chip" data-v="€">baixo custo</button><button class="chip" data-v="€€">confortável</button><button class="chip" data-v="€€€">especial</button></div></div>
+      <div class="quick-step"><div class="quick-step-label">Energia</div><div class="chipbar" data-q="energy"><button class="chip" data-v="Leve">leve</button><button class="chip" data-v="Médio">média</button><button class="chip" data-v="Intenso">intensa</button></div></div>
+      <div class="quick-result-note">Para limpar um critério, clique novamente no chip ativo.</div>
+    `;
+    const intro = hoje.querySelector(".section-intro");
+    if(intro) intro.insertAdjacentElement("afterend", builder); else hoje.prepend(builder);
+    builder.querySelectorAll(".chipbar[data-q] .chip").forEach(chip=>{
+      chip.addEventListener("click",()=>{
+        const key = chip.parentElement.dataset.q;
+        const select = document.querySelector(`#hoje .filters select[data-filter="${key}"]`);
+        if(!select) return;
+        const isActive = chip.classList.contains("active");
+        chip.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+        if(isActive){ select.value = ""; } else { chip.classList.add("active"); select.value = chip.dataset.v; }
+        triggerFilter(select);
+      });
+    });
+  }
+
+  function initV5(){ makeAccordions(); buildChips(); buildQuickBuilder(); }
+  if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", initV5); } else { initV5(); }
+})();
+
+</script></body></html>
